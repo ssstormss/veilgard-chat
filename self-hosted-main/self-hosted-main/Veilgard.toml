@@ -1,0 +1,75 @@
+[main]
+# Your instance information
+hostname = "localhost"
+# The URL to your instance, this should be the same as the hostname
+url = "http://localhost"
+
+[api]
+# The port the API server should listen on
+port = 14702
+
+# Database connection string
+# This is the default mongo connection string for the database container
+database_uri = "mongodb://database:27017/revolt"
+
+[api.registration]
+# Whether an invite should be required for registration
+invite_only = false
+
+# Whether email verification should be required for registration
+email_verification_required = false
+
+# Whether captcha should be required for registration
+captcha_required = false
+
+[api.vapid]
+# VAPID keys for push notifications
+# These will be generated automatically
+private_key = ""
+public_key = ""
+
+[files]
+# Encryption key for file storage
+# This will be generated automatically
+encryption_key = ""
+
+[files.s3]
+# S3 configuration for file storage
+# This uses the local MinIO container
+endpoint = "http://minio:9000"
+bucket = "revolt-uploads"
+access_key_id = "minioautumn"
+secret_access_key = "minioautumn"
+region = "us-east-1"
+
+[api.livekit]
+# LiveKit configuration for video calls
+enabled = true
+
+[api.livekit.nodes.worldwide]
+# LiveKit node configuration
+# These will be generated automatically
+key = ""
+secret = ""
+host = "livekit:7880"
+
+[pushd.vapid]
+# Push notification VAPID keys
+private_key = ""
+public_key = ""
+
+[features]
+# Feature flags
+limits = true
+
+[features.limits.default]
+# Default limits for all users
+message_limit = 5000
+attachment_size_limit = 20971520
+video_resolution = [1920, 1080]
+
+[features.limits.new_user]
+# Limits for new users (first 24 hours)
+message_limit = 100
+attachment_size_limit = 5242880
+video_resolution = [1280, 720]
